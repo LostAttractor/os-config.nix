@@ -32,6 +32,8 @@
     ../programs/waydroid.nix
   ];
 
+  nixpkgs.config.contentAddressedByDefault = true;
+
   isoImage.squashfsCompression = "zstd";
 
   environment.systemPackages = [ pkgs.btop ];
