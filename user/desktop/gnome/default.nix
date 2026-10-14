@@ -3,6 +3,15 @@ let
   codexbarGnomeExtension = pkgs.callPackage ../../packages/codexbar/gnome-extension.nix { };
 in
 {
+  # Keep the shell running when an application in its cgroup is OOM-killed.
+  xdg.configFile."systemd/user/org.gnome.Shell@.service.d/oom-policy.conf" = {
+    force = true;
+    text = ''
+      [Service]
+      OOMPolicy=continue
+    '';
+  };
+
   home.packages =
     (with pkgs; [
       gnome-tweaks

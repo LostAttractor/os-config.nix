@@ -7,7 +7,10 @@
       "nix-command"
       "flakes"
       "ca-derivations"
+      "cgroups"
     ];
+    # Give each build its own cgroup so oomd can kill individual builds.
+    use-cgroups = true;
     trusted-users = [
       "root"
       "@wheel"
@@ -34,8 +37,21 @@
     max-free = ${toString (50 * 1024 * 1024 * 1024)}
   '';
 
+  # A top-level slice makes builds yield to both system.slice and user.slice.
+  systemd.slices.nix.sliceConfig = {
+    CPUWeight = "idle";
+    IOWeight = 1;
+    CPUQuota = "3000%"; # Shared by the daemon and all local builds.
+    ManagedOOMSwap = "kill";
+    ManagedOOMMemoryPressure = "kill";
+    # PSI stall time, not RAM usage; react earlier than the default 60% / 30s.
+    ManagedOOMMemoryPressureLimit = "40%";
+    ManagedOOMMemoryPressureDurationSec = "10s";
+  };
+
   systemd.services.nix-daemon.serviceConfig = {
-    CPUWeight = 1;
-    OOMScoreAdjust = 1000;
+    Slice = "nix.slice";
+    Delegate = true; # Make resource controllers available to build cgroups.
+    OOMScoreAdjust = 1000; # Kernel OOM killer; independent of oomd.
   };
 }
