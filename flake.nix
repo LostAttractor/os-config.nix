@@ -102,7 +102,7 @@
           ];
         };
         # CAAppleSilicon
-        CAAppleSilicon = nixpkgs.lib.nixosSystem rec {
+        CAAppleSilicon = nixpkgs.lib.nixosSystem {
           system = "aarch64-linux";
           specialArgs = {
             inherit inputs user;
