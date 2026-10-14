@@ -2,6 +2,19 @@
 {
   networking.hostName = "CADesktop"; # Define hostname.
 
+  # ChatGPT iOS uses SwiftNIOSSH, which requires a matching MAC even with AES-GCM.
+  services.openssh.settings.Macs = [
+    "hmac-sha2-512-etm@openssh.com"
+    "hmac-sha2-256-etm@openssh.com"
+    "umac-128-etm@openssh.com"
+    "hmac-sha2-256"
+  ];
+
+  # The iOS SSH OS probe resets PATH to /usr/bin:/bin before running uname.
+  systemd.tmpfiles.rules = [
+    "L+ /usr/bin/uname - - - - ${pkgs.coreutils}/bin/uname"
+  ];
+
   boot.kernel.sysctl = {
     "vm.dirty_background_bytes" = 512 * 1024 * 1024; # 512MB
   };
