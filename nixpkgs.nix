@@ -9,6 +9,7 @@
   nixpkgs.overlays = with inputs; [
     nur.overlays.default
     nix-vscode-extensions.overlays.default
+    nix-waywallen.overlays.default
 
     (final: prev: {
       chromium = prev.chromium.override {

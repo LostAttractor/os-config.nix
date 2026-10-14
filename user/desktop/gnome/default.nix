@@ -9,6 +9,8 @@ in
       dconf-editor
       gnome-sound-recorder
       gnome-power-manager
+      waywallen
+      waywallen-gnome
     ])
     ++ (with pkgs.gnomeExtensions; [
       appindicator

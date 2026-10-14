@@ -346,6 +346,29 @@
         "type": "github"
       }
     },
+    "nix-waywallen": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "open-wallpaper-engine-src": "open-wallpaper-engine-src",
+        "waywallen-display-src": "waywallen-display-src",
+        "waywallen-src": "waywallen-src"
+      },
+      "locked": {
+        "lastModified": 1790648471,
+        "narHash": "sha256-byqDxRVYPh54mEl8FLepe9euOmRQ3NmkHMZadvAQe08=",
+        "owner": "lostattractor",
+        "repo": "nix-waywallen",
+        "rev": "bc5f52af7777c8220f9d66e6243434bc1e5d34c6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lostattractor",
+        "repo": "nix-waywallen",
+        "type": "github"
+      }
+    },
     "nixos-hardware": {
       "inputs": {
         "nixpkgs": "nixpkgs_3"
@@ -483,6 +506,22 @@
         "type": "github"
       }
     },
+    "open-wallpaper-engine-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1790506311,
+        "narHash": "sha256-9DGNYQHQlUp6N4g2aUlb0imzlplEMjp0la8N4gvSh6k=",
+        "owner": "LostAttractor",
+        "repo": "open-wallpaper-engine",
+        "rev": "cc14e70930df844e7be03eb6418e77e932970d00",
+        "type": "github"
+      },
+      "original": {
+        "owner": "LostAttractor",
+        "repo": "open-wallpaper-engine",
+        "type": "github"
+      }
+    },
     "pre-commit": {
       "inputs": {
         "flake-compat": "flake-compat_3",
@@ -516,6 +555,7 @@
         "llm-agents": "llm-agents",
         "musnix": "musnix",
         "nix-vscode-extensions": "nix-vscode-extensions",
+        "nix-waywallen": "nix-waywallen",
         "nixos-hardware": "nixos-hardware",
         "nixos-xivlauncher-rb": "nixos-xivlauncher-rb",
         "nixpkgs": "nixpkgs_4",
@@ -656,6 +696,38 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "waywallen-display-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1790505587,
+        "narHash": "sha256-51KJh/2mppGSU0+a1Y3gJEAoRaL14/BCPIgioyZQy0g=",
+        "owner": "LostAttractor",
+        "repo": "waywallen-display",
+        "rev": "2867dbcb65be78f2ed2febc7e7b041cd73169a31",
+        "type": "github"
+      },
+      "original": {
+        "owner": "LostAttractor",
+        "repo": "waywallen-display",
+        "type": "github"
+      }
+    },
+    "waywallen-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1790524236,
+        "narHash": "sha256-27YPqZ4Lr4S4bDCqmdPetrCO1eFuRt5+R2dJN/77naI=",
+        "owner": "LostAttractor",
+        "repo": "waywallen",
+        "rev": "2d54c62fbca6c5c52a183c9c26a5b43cda2a3f5a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "LostAttractor",
+        "repo": "waywallen",
         "type": "github"
       }
     }

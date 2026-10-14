@@ -44,6 +44,13 @@
     # LLM agents
     llm-agents.url = "github:numtide/llm-agents.nix";
     llm-agents.inputs.nixpkgs.follows = "nixpkgs";
+    # Waywallen
+    nix-waywallen.url = "github:lostattractor/nix-waywallen";
+    nix-waywallen.inputs.nixpkgs.follows = "nixpkgs";
+    # TEMP: use fork with fix until upstream merges it
+    nix-waywallen.inputs.waywallen-src.url = "github:LostAttractor/waywallen";
+    nix-waywallen.inputs.waywallen-display-src.url = "github:LostAttractor/waywallen-display";
+    nix-waywallen.inputs.open-wallpaper-engine-src.url = "github:LostAttractor/open-wallpaper-engine";
   };
 
   outputs =
