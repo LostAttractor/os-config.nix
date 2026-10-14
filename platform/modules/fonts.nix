@@ -33,6 +33,8 @@
       # 文泉驿
       wqy_microhei
       wqy_zenhei
+      # Corefonts
+      corefonts
       # Some unused fonts
       # Source fonts
       # source-sans-pro
