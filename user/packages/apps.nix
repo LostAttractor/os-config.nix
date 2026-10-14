@@ -33,7 +33,7 @@
     vlc
     (mpv.override { mpv-unwrapped = mpv-unwrapped.override { cddaSupport = true; }; })
     # AI
-    codex
+    (callPackage ./codex { })
     chatgpt
     claude-code
     opencode

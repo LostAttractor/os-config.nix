@@ -40,6 +40,7 @@
     ./programs/java.nix
     ./programs/dotnet.nix
     ./programs/gpg.nix
+    ./services/codex.nix
     ./services/syncthing.nix
     ./services/lorri.nix
   ];
