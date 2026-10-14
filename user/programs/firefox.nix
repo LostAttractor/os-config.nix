@@ -1,15 +1,10 @@
-{ pkgs, inputs, ... }:
+_:
 let
   profile = "default";
 in
 {
   programs.firefox = {
     enable = true;
-    package = (import inputs.nixpkgs-stable {
-      # https://discourse.nixos.org/t/how-do-i-configure-multiple-nixpkgss-instances-in-flakes/59581/2
-      inherit (pkgs.stdenv.hostPlatform) system;
-      config = pkgs.config;
-    }).firefox-bin;
     profiles.${profile} = {
       settings."toolkit.legacyUserProfileCustomizations.stylesheets" = true;
 

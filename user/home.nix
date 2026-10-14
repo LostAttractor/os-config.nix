@@ -28,6 +28,7 @@
     ./packages/utils.nix
     ./packages/audio.nix
     ./programs/firefox.nix
+    ./programs/firefox-devtools-mcp.nix
     ./programs/shell.nix
     ./programs/vscode.nix
     ./programs/jetbrains.nix
