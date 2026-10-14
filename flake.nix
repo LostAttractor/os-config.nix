@@ -65,6 +65,16 @@
       user = "lostattractor";
     in
     rec {
+      packages = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (
+        system:
+        let
+          pkgs = import nixpkgs { inherit system; };
+        in
+        {
+          rea-agents = pkgs.callPackage ./user/packages/rea-agents { };
+        }
+      );
+
       nixosConfigurations = {
         # Desktop PC
         CADesktop = nixpkgs.lib.nixosSystem {
