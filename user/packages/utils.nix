@@ -8,7 +8,6 @@
     cpufetch
     powertop
     bottom
-    btop
     nvtopPackages.full
     # Terminal utils
     lolcat

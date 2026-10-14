@@ -6,7 +6,6 @@
     (inputs.ghostty.packages.${stdenv.hostPlatform.system}.default) # nightly/tip; includes GTK fractional scaling
     ptyxis
     warp-terminal
-    waveterm
     # Web Browser
     google-chrome
     brave
@@ -16,6 +15,7 @@
     discord
     dissent
     polari
+    fractal
     # Password Manager
     bitwarden-cli
     # Music
@@ -34,7 +34,6 @@
     (mpv.override { mpv-unwrapped = mpv-unwrapped.override { cddaSupport = true; }; })
     # AI
     (callPackage ./codex { })
-    chatgpt
     claude-code
     opencode
     (inputs.llm-agents.packages.${stdenv.hostPlatform.system}.opencode2)
@@ -51,6 +50,7 @@
     parsec-bin
     remmina
     moonlight-qt
+    rustdesk
     # Virt Manager
     virt-manager
     looking-glass-client
@@ -111,9 +111,6 @@
     # Browser
     chromium
     thunderbird
-    # Rust
-    rustdesk
-    fractal
     # IDE
     lapce
     zed-editor
