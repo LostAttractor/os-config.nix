@@ -15,7 +15,11 @@ let
 in 
 {
   hardware = {
-    xone.enable = true;
+    # Temporarily disabled: xone blacklists the in-tree xpad driver, but
+    # xpad-noone lacks Flydigi (37d7) matching, leaving the Apex 6 receiver
+    # (37d7:2502) without an XInput driver. In-tree xpad works on Linux 7.2.7.
+    # Re-enable once xpad-noone supports this receiver.
+    # xone.enable = true;
     xpadneo.enable = true;
   };
 
