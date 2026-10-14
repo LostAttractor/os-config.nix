@@ -1,7 +1,23 @@
-_:
+{ osConfig, pkgs, ... }:
 {
   programs.home-manager.enable = true;
 
+  # Read credentials at login so plaintext never enters the Nix store.
+  home.sessionVariablesExtra = ''
+    if [ -r "${osConfig.sops.secrets."chromium/api-key".path}" ] \
+      && [ -r "${osConfig.sops.secrets."chromium/client-id".path}" ] \
+      && [ -r "${osConfig.sops.secrets."chromium/client-secret".path}" ]; then
+      export GOOGLE_API_KEY="$( ${pkgs.coreutils}/bin/cat "${osConfig.sops.secrets."chromium/api-key".path}" )"
+      export GOOGLE_DEFAULT_CLIENT_ID="$( ${pkgs.coreutils}/bin/cat "${osConfig.sops.secrets."chromium/client-id".path}" )"
+      export GOOGLE_DEFAULT_CLIENT_SECRET="$( ${pkgs.coreutils}/bin/cat "${osConfig.sops.secrets."chromium/client-secret".path}" )"
+    fi
+
+    if [ -r "${osConfig.sops.secrets."llm/api-base".path}" ] \
+      && [ -r "${osConfig.sops.secrets."llm/api-key".path}" ]; then
+      export LLM_API_BASE="$( ${pkgs.coreutils}/bin/cat "${osConfig.sops.secrets."llm/api-base".path}" )"
+      export LLM_API_KEY="$( ${pkgs.coreutils}/bin/cat "${osConfig.sops.secrets."llm/api-key".path}" )"
+    fi
+  '';
 
   imports = [
     ./desktop
