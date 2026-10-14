@@ -4,4 +4,4 @@ if [ "$EUID" -ne 0 ]
   exit
 fi
 rsync -rt --delete . /etc/nixos/
-nixos-rebuild $1 ${@:2} --log-format internal-json -v |& nom --json
+nixos-rebuild "$@" --log-format internal-json -v |& nom --json
