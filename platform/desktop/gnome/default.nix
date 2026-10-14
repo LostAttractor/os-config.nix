@@ -1,7 +1,16 @@
-{ pkgs, ... }: {
+{ pkgs, lib, ... }:
+let
+  power-profiles-daemon-balanced-power = pkgs.power-profiles-daemon.overrideAttrs (oldAttrs: {
+    patches = (oldAttrs.patches or [ ]) ++ [ ./power-profiles-daemon-balanced-power.patch ];
+  });
+in
+{
   services.xserver.enable = true;
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
+  services.power-profiles-daemon.package = power-profiles-daemon-balanced-power;
+  # Let power-profiles-daemon manage the governor instead of musnix's cpufreq service.
+  powerManagement.cpuFreqGovernor = lib.mkForce null;
 
   # Disable gcr-ssh-agent
   services.gnome.gcr-ssh-agent.enable = false;

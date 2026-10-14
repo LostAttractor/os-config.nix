@@ -19,7 +19,7 @@
   hardware.i2c.enable = true;
   boot.blacklistedKernelModules = [ "r8169" ];
   boot.kernelParams = [
-    "amd_pstate=on"
+    "amd_pstate=active"
     "amdgpu.ppfeaturemask=0xffffffff" # AMD GPU Overclocking unlock
     "mitigations=off"
     "threadirqs"

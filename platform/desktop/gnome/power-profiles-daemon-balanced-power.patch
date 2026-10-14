@@ -1,0 +1,84 @@
+diff --git a/src/ppd-driver-amd-pstate.c b/src/ppd-driver-amd-pstate.c
+index 1880aa9..24f2263 100644
+--- a/src/ppd-driver-amd-pstate.c
++++ b/src/ppd-driver-amd-pstate.c
+@@ -146,7 +146,7 @@ profile_to_epp_pref (PpdProfile profile, gboolean battery)
+   case PPD_PROFILE_POWER_SAVER:
+     return "power";
+   case PPD_PROFILE_BALANCED:
+-    return battery ? "balance_power" : "balance_performance";
++    return "balance_power";
+   case PPD_PROFILE_PERFORMANCE:
+     return "performance";
+   }
+diff --git a/tests/integration_test.py b/tests/integration_test.py
+--- a/tests/integration_test.py
++++ b/tests/integration_test.py
+@@ -1142 +1142 @@ class Tests(dbusmock.DBusTestCase):
+-            b"balance_performance",
++            b"balance_power",
+@@ -1148 +1148 @@ class Tests(dbusmock.DBusTestCase):
+-            b"balance_performance",
++            b"balance_power",
+@@ -1190 +1190 @@ class Tests(dbusmock.DBusTestCase):
+-        self.assert_file_eventually_contains(energy_prefs, "balance_performance")
++        self.assert_file_eventually_contains(energy_prefs, "balance_power")
+@@ -1200 +1200 @@ class Tests(dbusmock.DBusTestCase):
+-        self.assert_file_eventually_contains(energy_prefs, "balance_performance")
++        self.assert_file_eventually_contains(energy_prefs, "balance_power")
+@@ -1244 +1244 @@ class Tests(dbusmock.DBusTestCase):
+-        self.assert_file_eventually_contains(energy_prefs, "balance_performance")
++        self.assert_file_eventually_contains(energy_prefs, "balance_power")
+@@ -1312 +1312 @@ class Tests(dbusmock.DBusTestCase):
+-        self.assert_file_eventually_contains(energy_prefs, "balance_performance")
++        self.assert_file_eventually_contains(energy_prefs, "balance_power")
+@@ -1376 +1376 @@ class Tests(dbusmock.DBusTestCase):
+-        self.assert_file_eventually_contains(energy_prefs, "balance_performance")
++        self.assert_file_eventually_contains(energy_prefs, "balance_power")
+@@ -1429 +1429 @@ class Tests(dbusmock.DBusTestCase):
+-        self.assert_file_eventually_contains(energy_prefs, "balance_performance")
++        self.assert_file_eventually_contains(energy_prefs, "balance_power")
+@@ -1567 +1567 @@ class Tests(dbusmock.DBusTestCase):
+-        """Switching between balance_power and balance_performance based on battery"""
++        """Keep balance_power when the power source changes"""
+@@ -1610 +1610,14 @@ class Tests(dbusmock.DBusTestCase):
+-        self.assert_file_eventually_contains(energy_prefs, "balance_power")
++        def assert_power_change(reason, count=1):
++            # EPP stays the same, so its value cannot synchronize power changes.
++            # Wait for each event, including repeated AC/battery transitions.
++            message = f"Power Changed because of reason {reason}"
++            self.assert_eventually(
++                lambda: self.count_text_in_log(message) >= count,
++                message=lambda: f"Did not observe power change: {reason} ({count})",
++            )
++            # The log precedes the sysfs writes. A synchronous D-Bus call waits
++            # for the handler to finish before checking the mock files.
++            self.assertEqual(self.get_dbus_property("ActiveProfile"), "balanced")
++            self.assert_file_eventually_contains(energy_prefs, "balance_power")
++
++        assert_power_change("battery")
+@@ -1615 +1628 @@ class Tests(dbusmock.DBusTestCase):
+-        self.assert_file_eventually_contains(energy_prefs, "balance_performance")
++        assert_power_change("unknown")
+@@ -1622 +1635,3 @@ class Tests(dbusmock.DBusTestCase):
+-        self.assert_file_eventually_contains(energy_prefs, "balance_performance")
++        # Emit OnBattery explicitly after restarting the UPower mock.
++        upowerd_obj.Set("org.freedesktop.UPower", "OnBattery", False)
++        assert_power_change("ac")
+@@ -1625 +1640 @@ class Tests(dbusmock.DBusTestCase):
+-        self.assert_file_eventually_contains(energy_prefs, "balance_power")
++        assert_power_change("battery", count=2)
+@@ -1634 +1649 @@ class Tests(dbusmock.DBusTestCase):
+-        self.assert_file_eventually_contains(energy_prefs, "balance_performance")
++        assert_power_change("ac", count=2)
+@@ -1643 +1658,2 @@ class Tests(dbusmock.DBusTestCase):
+-        self.assert_file_eventually_contains(energy_prefs, "balance_performance")
++        self.assertEqual(self.get_dbus_property("ActiveProfile"), "balanced")
++        self.assert_file_eventually_contains(energy_prefs, "balance_power")
+@@ -1649 +1665,2 @@ class Tests(dbusmock.DBusTestCase):
+-        self.assert_file_eventually_contains(energy_prefs, "balance_performance")
++        upowerd_obj.Set("org.freedesktop.UPower", "OnBattery", False)
++        assert_power_change("ac")
+@@ -1652 +1669 @@ class Tests(dbusmock.DBusTestCase):
+-        self.assert_file_eventually_contains(energy_prefs, "balance_power")
++        assert_power_change("battery")
