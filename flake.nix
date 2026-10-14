@@ -51,6 +51,12 @@
     nix-waywallen.inputs.waywallen-src.url = "github:LostAttractor/waywallen";
     nix-waywallen.inputs.waywallen-display-src.url = "github:LostAttractor/waywallen-display";
     nix-waywallen.inputs.open-wallpaper-engine-src.url = "github:LostAttractor/open-wallpaper-engine";
+    # Ghostty nightly (tip) builds
+    # NOTE: intentionally NOT following our nixpkgs — ghostty pins its own
+    # nixpkgs-unstable (Zig 0.16 / GTK 4.22 requirements) and its Cachix
+    # binaries are built against that pin.
+    ghostty.url = "github:ghostty-org/ghostty";
+    ghostty.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =

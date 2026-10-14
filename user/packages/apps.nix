@@ -3,7 +3,7 @@
   home.packages = with pkgs; [
     # Terminal
     blackbox-terminal
-    ghostty
+    (inputs.ghostty.packages.${stdenv.hostPlatform.system}.default) # nightly/tip; includes GTK fractional scaling
     ptyxis
     warp-terminal
     waveterm
