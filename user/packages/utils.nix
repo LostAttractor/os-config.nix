@@ -17,6 +17,7 @@
     bat
     lsd
     # JSON filter
+    jq
     jnv
     # Diff
     difftastic
@@ -89,6 +90,8 @@
     argocd
     # Language Server
     nil
+    typescript
+    typescript-language-server
     # Nix Utils
     nix-output-monitor
     sops

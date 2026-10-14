@@ -33,6 +33,7 @@
     ./programs/shell.nix
     ./programs/vscode.nix
     ./programs/jetbrains.nix
+    ./programs/npm.nix
     ./programs/obs-studio.nix
     ./programs/spicetify.nix
     ./programs/kitty.nix
