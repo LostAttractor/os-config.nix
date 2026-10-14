@@ -1,0 +1,106 @@
+diff --git a/Sources/CodexBarCore/Host/PTY/TTYCommandRunner.swift b/Sources/CodexBarCore/Host/PTY/TTYCommandRunner.swift
+--- a/Sources/CodexBarCore/Host/PTY/TTYCommandRunner.swift
++++ b/Sources/CodexBarCore/Host/PTY/TTYCommandRunner.swift
+@@ -1203,22 +1203,29 @@
+     private static func runWhich(_ tool: String) -> String? {
+-        let proc = Process()
+-        proc.executableURL = URL(fileURLWithPath: "/usr/bin/which")
+-        proc.arguments = [tool]
+-        var env = ProcessInfo.processInfo.environment
++        let env = ProcessInfo.processInfo.environment
+         let loginPATH = LoginShellPathCache.shared.currentOrCapture()
+-        env["PATH"] = PathBuilder.effectivePATH(
++        let path = PathBuilder.effectivePATH(
+             purposes: [.tty, .nodeTooling],
+             env: env,
+             loginPATH: loginPATH)
+-        proc.environment = env
+-        let pipe = Pipe()
+-        proc.standardOutput = pipe
+-        try? proc.run()
+-        proc.waitUntilExit()
+-        guard proc.terminationStatus == 0 else { return nil }
+-        let data = pipe.fileHandleForReading.readDataToEndOfFile()
+-        guard let path = String(data: data, encoding: .utf8)?
+-            .trimmingCharacters(in: .whitespacesAndNewlines),
+-            !path.isEmpty else { return nil }
+-        return path
++        return self.findExecutable(tool, in: path)
++    }
++
++    /// Resolve commands without depending on /usr/bin/which or launching a subprocess.
++    static func findExecutable(_ tool: String, in path: String) -> String? {
++        guard !tool.isEmpty else { return nil }
++        let candidates: [String] = if tool.contains("/") {
++            [URL(fileURLWithPath: tool).path]
++        } else {
++            path.split(separator: ":", omittingEmptySubsequences: false).map { directory in
++                URL(fileURLWithPath: directory.isEmpty ? "." : String(directory), isDirectory: true)
++                    .appendingPathComponent(tool).path
++            }
++        }
++        let fileManager = FileManager.default
++        return candidates.first { candidate in
++            var isDirectory: ObjCBool = false
++            return fileManager.fileExists(atPath: candidate, isDirectory: &isDirectory)
++                && !isDirectory.boolValue
++                && fileManager.isExecutableFile(atPath: candidate)
++        }
+     }
+diff --git a/TestsLinux/TTYCommandLookupTests.swift b/TestsLinux/TTYCommandLookupTests.swift
+new file mode 100644
+--- /dev/null
++++ b/TestsLinux/TTYCommandLookupTests.swift
+@@ -0,0 +1,52 @@
++import Foundation
++import Testing
++@testable import CodexBarCore
++
++struct TTYCommandLookupTests {
++    @Test
++    func `missing CLI does not require an external which command`() {
++        #expect(TTYCommandRunner.which("codexbar-missing-\(UUID().uuidString)") == nil)
++    }
++
++    @Test
++    func `lookup skips directories and non executable files in PATH order`() throws {
++        let fm = FileManager.default
++        let root = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
++        defer { try? fm.removeItem(at: root) }
++        let directories = ["directory", "non executable", "first executable", "second executable"]
++            .map { root.appendingPathComponent($0) }
++        for directory in directories {
++            try fm.createDirectory(at: directory, withIntermediateDirectories: true)
++        }
++        try fm.createDirectory(
++            at: directories[0].appendingPathComponent("kimi"),
++            withIntermediateDirectories: false)
++        for (index, directory) in directories.enumerated() where index > 0 {
++            let file = directory.appendingPathComponent("kimi")
++            try Data("fixture".utf8).write(to: file)
++            try fm.setAttributes([.posixPermissions: index == 1 ? 0o644 : 0o755], ofItemAtPath: file.path)
++        }
++        let searchPath = directories.map(\.path).joined(separator: ":")
++        #expect(TTYCommandRunner.findExecutable("kimi", in: searchPath)
++            == directories[2].appendingPathComponent("kimi").path)
++        #expect(TTYCommandRunner.findExecutable("missing", in: searchPath) == nil)
++        #expect(TTYCommandRunner.findExecutable("", in: searchPath) == nil)
++    }
++
++    @Test
++    func `lookup accepts executable symlinks and explicit paths`() throws {
++        let fm = FileManager.default
++        let root = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
++        try fm.createDirectory(at: root, withIntermediateDirectories: true)
++        defer { try? fm.removeItem(at: root) }
++        let executable = root.appendingPathComponent("real-kimi")
++        try Data("fixture".utf8).write(to: executable)
++        try fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: executable.path)
++        let link = root.appendingPathComponent("kimi")
++        try fm.createSymbolicLink(at: link, withDestinationURL: executable)
++        #expect(TTYCommandRunner.findExecutable("kimi", in: root.path) == link.path)
++        #expect(TTYCommandRunner.findExecutable(executable.path, in: "/missing") == executable.path)
++        try fm.removeItem(at: executable)
++        #expect(TTYCommandRunner.findExecutable("kimi", in: root.path) == nil)
++    }
++}

@@ -38,7 +38,7 @@
     claude-code
     opencode
     (inputs.llm-agents.packages.${stdenv.hostPlatform.system}.opencode2)
-    (inputs.codexbar.packages.${stdenv.hostPlatform.system}.codexbar-cli)
+    (callPackage ./codexbar { })
     (callPackage ./codexbar/cookie-importer.nix { })
     # Writing Tools
     rnote

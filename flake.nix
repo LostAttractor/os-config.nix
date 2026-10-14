@@ -44,9 +44,6 @@
     # LLM agents
     llm-agents.url = "github:numtide/llm-agents.nix";
     llm-agents.inputs.nixpkgs.follows = "nixpkgs";
-    # CodexBar
-    codexbar.url = "github:0xferrous/CodexBar-flake";
-    codexbar.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
