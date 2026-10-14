@@ -1,5 +1,5 @@
 diff --git a/sound/usb/quirks-table.h b/sound/usb/quirks-table.h
-index eafc0d73cca1f..95b78a8204ee2 100644
+index 9a28d7c6d923..e553db53748a 100644
 --- a/sound/usb/quirks-table.h
 +++ b/sound/usb/quirks-table.h
 @@ -364,6 +364,129 @@ YAMAHA_DEVICE(0x105d, NULL),
@@ -23,11 +23,11 @@ index eafc0d73cca1f..95b78a8204ee2 100644
 +					.altset_idx = 1,
 +					.endpoint = 0x01,
 +					.ep_attr = USB_ENDPOINT_XFER_ISOC |
-+							USB_ENDPOINT_SYNC_ASYNC |
-+							USB_ENDPOINT_USAGE_DATA,
++						USB_ENDPOINT_SYNC_ASYNC |
++						USB_ENDPOINT_USAGE_DATA,
 +					.attributes = 0,
 +					.rates = SNDRV_PCM_RATE_44100 |
-+					 	SNDRV_PCM_RATE_48000 |
++						SNDRV_PCM_RATE_48000 |
 +						SNDRV_PCM_RATE_88200 |
 +						SNDRV_PCM_RATE_96000,
 +					.rate_min = 44100,
@@ -36,11 +36,11 @@ index eafc0d73cca1f..95b78a8204ee2 100644
 +					.rate_table = (unsigned int[]) {
 +						44100, 48000, 88200, 96000
 +					},
-+					.sync_ep = 0x81, \
-+					.sync_iface = 2, \
-+					.sync_altsetting = 1, \
-+					.sync_ep_idx = 0, \
-+					.implicit_fb = 1, \
++					.sync_ep = 0x81,
++					.sync_iface = 2,
++					.sync_altsetting = 1,
++					.sync_ep_idx = 0,
++					.implicit_fb = 1,
 +					.clock = 1
 +				}
 +			},
@@ -65,11 +65,11 @@ index eafc0d73cca1f..95b78a8204ee2 100644
 +					.rate_table = (unsigned int[]) {
 +						176400, 192000
 +					},
-+					.sync_ep = 0x81, \
-+					.sync_iface = 2, \
-+					.sync_altsetting = 2, \
-+					.sync_ep_idx = 0, \
-+					.implicit_fb = 1, \
++					.sync_ep = 0x81,
++					.sync_iface = 2,
++					.sync_altsetting = 2,
++					.sync_ep_idx = 0,
++					.implicit_fb = 1,
 +					.clock = 1
 +				}
 +			},
@@ -133,10 +133,10 @@ index eafc0d73cca1f..95b78a8204ee2 100644
  	USB_DEVICE(0x0499, 0x150a),
  	QUIRK_DRIVER_INFO {
 diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index caca0e586d832..f0f62f8b06777 100644
+index 4d2957e62fbd..a115970ceb1e 100644
 --- a/sound/usb/quirks.c
 +++ b/sound/usb/quirks.c
-@@ -631,6 +631,33 @@ static int snd_usb_fasttrackpro_boot_quirk(struct usb_device *dev)
+@@ -634,6 +634,29 @@ static int snd_usb_fasttrackpro_boot_quirk(struct usb_device *dev)
  	return 0;
  }
  
@@ -146,23 +146,19 @@ index caca0e586d832..f0f62f8b06777 100644
 +
 +	if (dev->actconfig->desc.bConfigurationValue == 1) {
 +		dev_info(&dev->dev,
-+			   "Yamaha/Steinberg switching to config #2\n");
-+		/* This function has to be available by the usb core module.
-+		 * if it is not avialable the boot quirk has to be left out
-+		 * and the configuration has to be set by udev or hotplug
-+		 * rules
-+		 */
++			 "Yamaha/Steinberg switching to config #2\n");
 +		err = usb_driver_set_configuration(dev, 2);
 +		if (err < 0)
 +			dev_dbg(&dev->dev,
 +				"error usb_driver_set_configuration: %d\n",
 +				err);
-+		/* Always return an error, so that we stop creating a device
-+		   that will just be destroyed and recreated with a new
-+		   configuration */
++		/*
++		 * Stop probing; the configuration change will recreate the
++		 * interfaces and trigger another probe.
++		 */
 +		return -ENODEV;
-+	} else
-+		dev_info(&dev->dev, "Yamaha/Steinberg config OK\n");
++	}
++	dev_info(&dev->dev, "Yamaha/Steinberg config OK\n");
 +
 +	return 0;
 +}
@@ -170,7 +166,7 @@ index caca0e586d832..f0f62f8b06777 100644
  /*
   * C-Media CM106/CM106+ have four 16-bit internal registers that are nicely
   * documented in the device's data sheet.
-@@ -1648,6 +1675,8 @@ int snd_usb_apply_boot_quirk(struct usb_device *dev,
+@@ -1651,6 +1674,8 @@ int snd_usb_apply_boot_quirk(struct usb_device *dev,
  		return snd_usb_nativeinstruments_boot_quirk(dev);
  	case USB_ID(0x0763, 0x2012):  /* M-Audio Fast Track Pro USB */
  		return snd_usb_fasttrackpro_boot_quirk(dev);
@@ -179,29 +175,23 @@ index caca0e586d832..f0f62f8b06777 100644
  	case USB_ID(0x047f, 0xc010): /* Plantronics Gamecom 780 */
  		return snd_usb_gamecon780_boot_quirk(dev);
  	case USB_ID(0x2466, 0x8010): /* Fractal Audio Axe-Fx 3 */
-@@ -1763,6 +1792,15 @@ static void set_format_emu_quirk(struct snd_usb_substream *subs,
- 	subs->pkt_offset_adj = (emu_samplerate_id >= EMU_QUIRK_SR_176400HZ) ? 4 : 0;
- }
+diff --git a/sound/usb/stream.c b/sound/usb/stream.c
+index b2c5c8198281..0bc5f3239946 100644
+--- a/sound/usb/stream.c
++++ b/sound/usb/stream.c
+@@ -95,6 +95,15 @@ static void snd_usb_init_substream(struct snd_usb_stream *as,
+ 	subs->pkt_offset_adj = 0;
+ 	subs->stream_offset_adj = 0;
  
-+static void set_format_yamaha_urx_quirk(struct snd_usb_substream *subs)
-+{
-+	if (subs->direction == SNDRV_PCM_STREAM_PLAYBACK) {
-+		return;
-+	}
++	/*
++	 * URX44 capture packets have an 8-byte header. Initialize the offset
++	 * here because playback may prepare the implicit feedback endpoint
++	 * before capture, bypassing the capture format quirk.
++	 */
++	if (as->chip->usb_id == USB_ID(0x0499, 0x1770) &&
++	    stream == SNDRV_PCM_STREAM_CAPTURE)
++		subs->pkt_offset_adj = 8;
 +
-+	subs->pkt_offset_adj = 8;
-+}
-+
- static int pioneer_djm_set_format_quirk(struct snd_usb_substream *subs,
- 					u16 windex)
- {
-@@ -1862,6 +1900,9 @@ void snd_usb_set_format_quirk(struct snd_usb_substream *subs,
- 	case USB_ID(0x041e, 0x3f19): /* E-Mu 0204 USB */
- 		set_format_emu_quirk(subs, fmt);
- 		break;
-+	case USB_ID(0x0499, 0x1770): /* Yamaha URX44 */
-+		set_format_yamaha_urx_quirk(subs);
-+		break;
- 	case USB_ID(0x534d, 0x0021): /* MacroSilicon MS2100/MS2106 */
- 	case USB_ID(0x534d, 0x2109): /* MacroSilicon MS2109 */
- 		subs->stream_offset_adj = 2;
+ 	snd_usb_set_pcm_ops(as->pcm, stream);
+ 
+ 	list_add_tail(&fp->list, &subs->fmt_list);
