@@ -73,6 +73,9 @@
         {
           rea-agents = pkgs.callPackage ./user/packages/rea-agents { };
         }
+        // nixpkgs.lib.optionalAttrs (system == "x86_64-linux") {
+          obelisk-desktop = pkgs.callPackage ./user/packages/obelisk-desktop { };
+        }
       );
 
       nixosConfigurations = {

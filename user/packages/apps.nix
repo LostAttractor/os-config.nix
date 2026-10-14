@@ -84,6 +84,7 @@
     roomeqwizard
     (callPackage ./tiny4linux {})
     ] ++ lib.optionals stdenv.hostPlatform.isx86_64 [
+      (callPackage ./obelisk-desktop { })
       umu-launcher
       protonplus
       osu-lazer-bin
