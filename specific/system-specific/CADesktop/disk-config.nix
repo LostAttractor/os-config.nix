@@ -53,6 +53,7 @@ _:
           xattr = "sa";
         };
         options.ashift = "12";
+        options.autotrim = "on";
         datasets = {
           "persistent" = {
             type = "zfs_fs";
