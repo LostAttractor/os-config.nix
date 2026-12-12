@@ -58,7 +58,6 @@ in
     enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
     wireplumber = {
       enable = true;
       package = wireplumberPackage;
@@ -87,6 +86,7 @@ in
   };
   environment.systemPackages = with pkgs; [
     alsaUcmConf
+    pipewire.jack
     pwvucontrol
     coppwr
     crosspipe
