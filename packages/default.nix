@@ -47,7 +47,8 @@
     clang-tools
     go
     gopls
-    rustup
+    rustc
+    cargo
     gcc
     gdb
     # Runtime
