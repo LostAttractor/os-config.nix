@@ -8,6 +8,9 @@
 
   programs.fzf = {
     enable = true;
+    defaultOptions = [
+      "--walker-skip=.git,node_modules,Trash,.Trash,.Trash-$(${pkgs.coreutils}/bin/id -u)"
+    ];
     historyWidget.command = "";
   };
   programs.zoxide.enable = true;
