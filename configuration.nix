@@ -68,7 +68,6 @@
   # boot.tmp.useTmpfs = true;
   # boot.tmp.tmpfsHugeMemoryPages = "within_size";
   # You can choose whether to clean /tmp on boot, but this is not necessary for Tmpfs
-  boot.tmp.cleanOnBoot = true;
 
   boot.kernel.sysctl = {
     "net.ipv4.tcp_fastopen" = 3;

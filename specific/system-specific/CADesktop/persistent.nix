@@ -3,6 +3,10 @@ _: {
     hideMounts = true;
 
     directories = [
+      {
+        directory = "/tmp";
+        mode = "1777";
+      }
       "/etc/NetworkManager/system-connections"
       "/etc/v2raya"
       "/etc/lact"
