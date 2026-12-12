@@ -82,7 +82,6 @@
     dconf-editor
     # Others
     deskflow
-    uxplay
     cameractrls-gtk4
     roomeqwizard
     (callPackage ./tiny4linux {})
