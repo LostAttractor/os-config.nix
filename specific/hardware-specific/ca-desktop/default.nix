@@ -7,4 +7,7 @@ _: {
   ];
 
   services.lact.enable = true;
+
+  # Keep concurrent jobs; the slice enforces their shared CPU budget.
+  nix.settings.cores = 30;
 }
