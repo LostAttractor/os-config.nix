@@ -50,7 +50,6 @@ _:
           mountpoint = "none";
           compression = "zstd";
           acltype = "posixacl";
-          xattr = "sa";
         };
         options.ashift = "12";
         options.autotrim = "on";
