@@ -12,6 +12,7 @@
         OBS_VKCAPTURE = true;
         PROTON_ENABLE_WAYLAND = true;
         PROTON_FSR4_UPGRADE = true;
+        ENABLE_LAYER_MESA_ANTI_LAG = true;
         WAYLANDDRV_PRIMARY_MONITOR = "DP-2";
         # PROTON_ENABLE_HDR = true;
         # PROTON_USE_WOW64 = true;
