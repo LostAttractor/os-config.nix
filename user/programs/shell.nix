@@ -33,8 +33,6 @@
     ${pkgs.any-nix-shell}/bin/any-nix-shell fish --info-right | source
   '';
 
-  programs.nushell.enable = true;
-
   programs.fzf = {
     enable = true;
     defaultOptions = [
