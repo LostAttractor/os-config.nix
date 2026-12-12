@@ -4,4 +4,4 @@ if [ "$EUID" -ne 0 ]
   exit
 fi
 rsync -rt --delete . /etc/nixos/
-nixos-rebuild "$@" --log-format internal-json -v |& nom --json
+NIX_REMOTE=daemon nixos-rebuild "$@" --log-format internal-json -v |& nom --json
