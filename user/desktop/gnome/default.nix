@@ -1,16 +1,21 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 let
   codexbarGnomeExtension = pkgs.callPackage ../../packages/codexbar/gnome-extension.nix { };
 in
 {
-  # Keep the shell running when an application in its cgroup is OOM-killed.
-  xdg.configFile."systemd/user/org.gnome.Shell@.service.d/oom-policy.conf" = {
+  # Applications can fork before GNOME moves their launcher into an app scope,
+  # leaving children in the shell or session manager's cgroup. An OOM kill of
+  # such a child must not stop either service and shut down the whole session.
+  xdg.configFile = lib.genAttrs [
+    "systemd/user/org.gnome.Shell@.service.d/oom-policy.conf"
+    "systemd/user/gnome-session-manager@.service.d/oom-policy.conf"
+  ] (_: {
     force = true;
     text = ''
       [Service]
       OOMPolicy=continue
     '';
-  };
+  });
 
   home.packages =
     (with pkgs; [
