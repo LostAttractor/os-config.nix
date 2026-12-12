@@ -92,6 +92,7 @@
     typescript
     typescript-language-server
     # Nix Utils
+    deploy-rs
     nix-output-monitor
     sops
     nurl
