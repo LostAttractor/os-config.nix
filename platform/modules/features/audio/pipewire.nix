@@ -69,6 +69,8 @@ in
         "context.properties" = {
           "default.clock.rate" = 96000;
           "mem.allow-mlock" = true;
+          # Avoid x11-bell's crashing cleanup when the X11 connection closes.
+          "module.x11.bell" = false;
         };
         "module.rt.args" = {
           "nice.level" = -19;
