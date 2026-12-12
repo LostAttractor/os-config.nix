@@ -37,6 +37,7 @@
     ./programs/obs-studio.nix
     ./programs/spicetify.nix
     ./programs/kitty.nix
+    ./programs/glow.nix
     ./programs/git.nix
     ./programs/lazygit.nix
     ./programs/mangohud.nix
