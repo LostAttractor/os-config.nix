@@ -18,4 +18,5 @@ stdenv.mkDerivation rec {
       --run "! [ -d ${workdir} ] && { mkdir -p ${workdir}; cp $out/share/uudeck/uu.conf ${workdir}; }" \
       --chdir ${workdir}
   '';
+  meta.platforms = [ "x86_64-linux" ];
 }

@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ inputs, lib, pkgs, ... }:
 {
   xdg.configFile."systemd/user/app-ghostty-surface-transient-.scope.d/oom.conf".text = ''
     [Scope]
@@ -52,7 +52,6 @@
     # File Searching
     fsearch
     # Remote Desktop
-    parsec-bin
     remmina
     moonlight-qt
     rustdesk
@@ -89,6 +88,8 @@
     roomeqwizard
     (callPackage ./tiny4linux {})
     ] ++ lib.optionals stdenv.hostPlatform.isx86_64 [
+      # Parsec declares all Linux platforms but ships only an x86_64 binary.
+      parsec-bin
       (callPackage ./obelisk-desktop { })
       umu-launcher
       protonplus
@@ -121,5 +122,6 @@
     zed-editor
     # Other
     libreoffice
-  ]);
+  ])
+  |> lib.filter (lib.meta.availableOn stdenv.hostPlatform);
 }

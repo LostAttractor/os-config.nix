@@ -1,6 +1,6 @@
 { pkgs, lib, ... }:
 {
-  home.packages = with pkgs; [
+  home.packages = with pkgs; lib.filter (lib.meta.availableOn stdenv.hostPlatform) [
     carla
     reaper ardour bitwig-studio6
     lsp-plugins

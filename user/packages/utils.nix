@@ -1,6 +1,6 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
-  home.packages = with pkgs; [
+  home.packages = with pkgs; lib.filter (lib.meta.availableOn stdenv.hostPlatform) [
     # System information tool
     hyfetch
     fastfetch

@@ -1,8 +1,8 @@
-{ pkgs, inputs, ... }:
+{ lib, pkgs, inputs, ... }:
 {
   programs.obs-studio = {
     enable = true;
-    plugins = with pkgs.obs-studio-plugins; [
+    plugins = (with pkgs.obs-studio-plugins; [
       obs-pipewire-audio-capture
       distroav
       obs-text-pthread
@@ -16,7 +16,8 @@
       config = pkgs.config;
     }).obs-studio-plugins; [
       obs-backgroundremoval
-    ]);
+    ]))
+    |> lib.filter (lib.meta.availableOn pkgs.stdenv.hostPlatform);
   };
 
   home.packages = with pkgs; [
