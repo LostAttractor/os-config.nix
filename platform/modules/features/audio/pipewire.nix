@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let
   alsaUcmConf = pkgs.alsa-ucm-conf.overrideAttrs (_: {
     src = pkgs.fetchFromGitHub {
@@ -14,7 +14,13 @@ let
   });
   ucmEnvironment = {
     ALSA_CONFIG_UCM = "${alsaUcmConf}/share/alsa/ucm";
-    ALSA_CONFIG_UCM2 = "${alsaUcmConf}/share/alsa/ucm2";
+    # Asahi's audio stack requires its own UCM2 profiles.
+    ALSA_CONFIG_UCM2 = "${
+      if config.hardware.asahi.setupAsahiSound or false then
+        pkgs.alsa-ucm-conf-asahi
+      else
+        alsaUcmConf
+    }/share/alsa/ucm2";
   };
 in
 {
