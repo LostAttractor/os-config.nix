@@ -11,7 +11,12 @@ _: {
           }
         ];
       };
-      gui.mouseEvents = false;
+      gui = {
+        mouseEvents = false;
+        showNumstatInFilesView = true;
+        showDivergenceFromBaseBranch = "arrowAndNumber";
+        filterMode = "fuzzy";
+      };
     };
   };
 }
