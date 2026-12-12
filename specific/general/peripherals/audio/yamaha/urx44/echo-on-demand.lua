@@ -1,6 +1,4 @@
--- Keep the microphone and speaker monitor disconnected until an application
--- connects to the matching echo-cancel source. Passive links alone also wake
--- these streams when the normal hardware output starts playing.
+-- Prelink passive capture for startup; demand-link the monitor so playback alone keeps AEC idle.
 local lutils = require ("linking-utils")
 
 SimpleEventHook {
@@ -13,8 +11,8 @@ SimpleEventHook {
   execute = function (event)
     local source, _, _, props = lutils:unwrap_select_target_event (event)
     local name = props ["node.name"] or ""
-    local channel, role = name:match ("^urx44_ec_([abc])_(%a+)$")
-    if role ~= "capture" and role ~= "reference" then return end
+    local channel = name:match ("^urx44_ec_([abc])_reference$")
+    if not channel then return end
 
     local nodes = source:call ("get-object-manager", "node")
     local links = source:call ("get-object-manager", "link")
@@ -25,8 +23,7 @@ SimpleEventHook {
       Constraint { "link.output.node", "=", output ["bound-id"], type = "pw-global" },
     } then return end
 
-    -- The stock prepare-link hook removes any existing backend link when its
-    -- target is cleared. node.linger keeps the streams available for next use.
+    -- Clearing the target lets prepare-link detach the idle speaker monitor.
     event:set_data ("target", nil)
   end,
 }:register ()
