@@ -1,5 +1,10 @@
 { pkgs, inputs, ... }:
 {
+  xdg.configFile."systemd/user/app-ghostty-surface-transient-.scope.d/oom.conf".text = ''
+    [Scope]
+    OOMPolicy=continue
+  '';
+
   home.packages = with pkgs; [
     # Terminal
     blackbox-terminal
