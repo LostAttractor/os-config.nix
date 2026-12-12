@@ -28,14 +28,6 @@
           "--enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan,AcceleratedVideoDecodeLinuxZeroCopyGL,AcceleratedVideoEncoder,VaapiIgnoreDriverChecks,UseMultiPlaneFormatForHardwareVideo"
         ];
       };
-      brave = prev.brave.overrideAttrs (old: {
-        commandLineArgs = [
-          "--wayland-text-input-version=3"
-          "--use-gl=angle"
-          "--use-angle=vulkan"
-          "--enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan,AcceleratedVideoDecodeLinuxZeroCopyGL,AcceleratedVideoEncoder,VaapiIgnoreDriverChecks,UseMultiPlaneFormatForHardwareVideo"
-        ];
-      });
 
       code-cursor = prev.code-cursor.overrideAttrs (oldAttrs: {
         postInstall =

@@ -13,7 +13,6 @@
     warp-terminal
     # Web Browser
     google-chrome
-    brave
     # Social Apps
     qq
     wechat
