@@ -70,6 +70,11 @@
   # You can choose whether to clean /tmp on boot, but this is not necessary for Tmpfs
   boot.tmp.cleanOnBoot = true;
 
+  boot.kernel.sysctl = {
+    "net.ipv4.tcp_fastopen" = 3;
+    "net.ipv4.tcp_congestion_control" = "bbr";
+  };
+
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you
   # accidentally delete configuration.nix.
