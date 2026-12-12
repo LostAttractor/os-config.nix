@@ -12,7 +12,10 @@
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-amd" "zenergy" "nct6775" ];
   boot.extraModulePackages = [
-    config.boot.kernelPackages.zenergy
+    (config.boot.kernelPackages.zenergy.overrideAttrs (oldAttrs: {
+      # The combined module tree runs depmod after merging all modules.
+      makeFlags = oldAttrs.makeFlags ++ [ "DEPMOD=true" ];
+    }))
     (config.boot.kernelPackages.callPackage ./r8127.nix {})
     (config.boot.kernelPackages.callPackage ./keychron-battery.nix {})
   ];
