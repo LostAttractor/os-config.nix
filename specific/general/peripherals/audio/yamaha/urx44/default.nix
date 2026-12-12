@@ -77,11 +77,13 @@ in
         {
           matches = map (name: { "node.name" = name; }) nodePatterns;
           actions.update-props = {
-            "api.alsa.auto-link" = true;
-            # IRQ scheduling needs a fixed hardware period/graph quantum.
+            # Keep capture probes from coupling playback through ALSA PCM linking.
+            "api.alsa.auto-link" = false;
+            # Use 256-frame periods for IRQ-based scheduling.
             "api.alsa.disable-tsched" = true;
             "api.alsa.period-size" = 256;
-            "clock.name" = "api.alsa.3";
+            # Both directions share a hardware clock independent of ALSA card numbering.
+            "clock.name" = "api.alsa.urx44";
           };
         }
       ];
