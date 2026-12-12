@@ -6,6 +6,10 @@
 , patches
 }:
 
+let
+  # Include the kernel's compiler and module signing rules (kmodigest).
+  kernelMakeFlags = lib.escapeShellArgs kernel.commonMakeFlags;
+in
 pkgs.stdenv.mkDerivation {
   pname = "${name}-kernel-module-patched";
   inherit (kernel) src version postPatch nativeBuildInputs;
@@ -23,12 +27,12 @@ pkgs.stdenv.mkDerivation {
     cp $BUILT_KERNEL/.config        .
     cp $kernel_dev/vmlinux          .
 
-    make "-j$NIX_BUILD_CORES" modules_prepare
-    make "-j$NIX_BUILD_CORES" M=$modulePath modules
+    make ${kernelMakeFlags} "-j$NIX_BUILD_CORES" modules_prepare
+    make ${kernelMakeFlags} "-j$NIX_BUILD_CORES" M=$modulePath modules
   '';
 
   installPhase = ''
-    make \
+    make ${kernelMakeFlags} \
       INSTALL_MOD_PATH="$out" \
       XZ="xz -T$NIX_BUILD_CORES" \
       M="$modulePath" \
