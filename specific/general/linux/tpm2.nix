@@ -1,7 +1,6 @@
 _:
 {
   # Use systemd-cryptenroll to auto unlock luks partition
-  boot.initrd.systemd.enable = true;
   security.tpm2.enable = true;
   security.tpm2.tctiEnvironment.enable = true;
 
