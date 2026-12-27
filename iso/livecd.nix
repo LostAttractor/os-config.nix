@@ -1,4 +1,5 @@
-_: {
+{ config, inputs, lib, pkgs, ... }:
+{
   imports = [
     # desktop platform modules
     ../platform/desktop/modules.nix
@@ -9,7 +10,6 @@ _: {
     ../modules/nix.nix
     ../modules/registy.nix
     ../modules/ssh.nix
-    ../modules/sudo.nix
     # modules/network
     ../modules/network
     ../modules/network/firewall.nix
@@ -31,6 +31,30 @@ _: {
     ../programs/localsend.nix
     ../programs/waydroid.nix
   ];
+
+  nixpkgs.config.allowUnfree = true;
+  environment.systemPackages = [ pkgs.btop ];
+
+  # The installed user's profile requires host secrets and personal services.
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    users.nixos = {
+      home.stateVersion = "26.05";
+      imports = [
+        ../user/desktop
+        ../user/settings/flatpak.nix
+        ../user/programs/shell.nix
+        ../user/programs/kitty.nix
+        ../user/programs/mangohud.nix
+      ] ++ lib.optionals config.services.desktopManager.gnome.enable [
+        ../user/settings/gtk.nix
+        ../user/desktop/gnome/dconf/fonts.nix
+        ../user/desktop/gnome/dconf/gnome.nix
+      ];
+      home.packages = [ pkgs.ghostty ] ++ (import ../user/packages/games.nix { inherit inputs pkgs; });
+    };
+  };
 
   isoImage.squashfsCompression = "zstd";
 }

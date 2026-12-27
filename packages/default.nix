@@ -22,7 +22,6 @@
     smartmontools
     # Network
     inetutils
-    bridge-utils
     dnsutils
     ethtool
     trippy

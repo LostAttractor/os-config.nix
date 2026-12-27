@@ -89,14 +89,8 @@
       # Parsec declares all Linux platforms but ships only an x86_64 binary.
       parsec-bin
       (callPackage ./obelisk-desktop { })
-      umu-launcher
-      protonplus
-      osu-lazer-bin
-      lunar-client
-      (callPackage "${inputs.nixos-xivlauncher-rb}/xivlauncher-rb" { useGameMode = true; })
-      lutris
-      bottles
-    ] ++ (with (import inputs.nixpkgs-stable {
+    ] ++ (import ./games.nix { inherit inputs pkgs; })
+    ++ (with (import inputs.nixpkgs-stable {
       # https://discourse.nixos.org/t/how-do-i-configure-multiple-nixpkgss-in-flakes/59581/2
       inherit (stdenv.hostPlatform) system;
       inherit (pkgs) config;

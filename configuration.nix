@@ -54,6 +54,9 @@
     ./user
   ];
 
+  # The testing fork provides the btop module.
+  programs.btop.enable = true;
+
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   # boot.loader.systemd-boot.consoleMode = lib.mkDefault "max";

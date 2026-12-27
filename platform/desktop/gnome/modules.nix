@@ -1,25 +1,13 @@
+{ pkgs, ... }:
 {
-  pkgs,
-  lib,
-  options,
-  user,
-  ...
-}:
-{
-  config =
-    {
-      environment.gnome.excludePackages = with pkgs; [
-        gnome-tour
-        epiphany
-      ];
+  environment.gnome.excludePackages = with pkgs; [
+    gnome-tour
+    epiphany
+  ];
 
-      # Open Firewall for gsconnect
-      programs.kdeconnect = {
-        enable = true;
-        package = pkgs.gnomeExtensions.gsconnect;
-      };
-    }
-    // lib.optionalAttrs (options ? home-manager) {
-      home-manager.users.${user} = import ../../../user/desktop/gnome;
-    };
+  # Open Firewall for gsconnect
+  programs.kdeconnect = {
+    enable = true;
+    package = pkgs.gnomeExtensions.gsconnect;
+  };
 }

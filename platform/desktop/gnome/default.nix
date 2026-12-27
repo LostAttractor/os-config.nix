@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, lib, user, ... }:
 let
   power-profiles-daemon-balanced-power = pkgs.power-profiles-daemon.overrideAttrs (oldAttrs: {
     patches = (oldAttrs.patches or [ ]) ++ [ ./power-profiles-daemon-balanced-power.patch ];
@@ -24,4 +24,5 @@ in
   ];
 
   imports = [ ./modules.nix ];
+  home-manager.users.${user} = import ../../../user/desktop/gnome;
 }
