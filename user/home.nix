@@ -1,9 +1,9 @@
-{ osConfig, pkgs, ... }:
+{ lib, osConfig, pkgs, ... }:
 {
   programs.home-manager.enable = true;
 
   # Read credentials at login so plaintext never enters the Nix store.
-  home.sessionVariablesExtra = ''
+  home.sessionVariablesExtra = lib.optionalString (osConfig ? sops) ''
     if [ -r "${osConfig.sops.secrets."chromium/api-key".path}" ] \
       && [ -r "${osConfig.sops.secrets."chromium/client-id".path}" ] \
       && [ -r "${osConfig.sops.secrets."chromium/client-secret".path}" ]; then

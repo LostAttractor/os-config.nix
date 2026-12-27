@@ -36,7 +36,6 @@ in
       astra-monitor
       # kimpanel
       ibus-tweaker
-      open-desktop-file-location
       compiz-alike-magic-lamp-effect
       fuzzy-app-search
       app-menu-is-back
@@ -48,7 +47,9 @@ in
       # tiling-assistant
       # hanabi
       burn-my-windows
-    ]);
+    ])
+    ++ lib.optional (pkgs.gnomeExtensions ? open-desktop-file-location)
+      pkgs.gnomeExtensions.open-desktop-file-location;
 
   imports = [
     ./dconf/gnome.nix

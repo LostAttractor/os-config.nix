@@ -1,4 +1,4 @@
-{ config, inputs, lib, pkgs, ... }:
+{ inputs, pkgs, ... }:
 {
   imports = [
     # desktop platform modules
@@ -32,28 +32,21 @@
     ../programs/waydroid.nix
   ];
 
-  nixpkgs.config.allowUnfree = true;
   environment.systemPackages = [ pkgs.btop ];
 
-  # The installed user's profile requires host secrets and personal services.
-  home-manager = {
-    useGlobalPkgs = true;
-    useUserPackages = true;
-    users.nixos = {
-      home.stateVersion = "26.05";
-      imports = [
-        ../user/desktop
-        ../user/settings/flatpak.nix
-        ../user/programs/shell.nix
-        ../user/programs/kitty.nix
-        ../user/programs/mangohud.nix
-      ] ++ lib.optionals config.services.desktopManager.gnome.enable [
-        ../user/settings/gtk.nix
-        ../user/desktop/gnome/dconf/fonts.nix
-        ../user/desktop/gnome/dconf/gnome.nix
-      ];
-      home.packages = [ pkgs.ghostty ] ++ (import ../user/packages/games.nix { inherit inputs pkgs; });
-    };
+  home-manager.users.nixos = {
+    disabledModules = [
+      # REA 6.4 requires Ghidra 12.1, while the installer ships 12.2.
+      ../user/programs/rea.nix
+      # Leave device pairing and synchronization opt-in on temporary sessions.
+      ../user/services/tether.nix
+      ../user/services/syncthing.nix
+    ];
+    home.packages = [
+      pkgs.ghidra
+      pkgs.syncthing
+      inputs.tether.packages.${pkgs.stdenv.hostPlatform.system}.default
+    ];
   };
 
   isoImage.squashfsCompression = "zstd";
