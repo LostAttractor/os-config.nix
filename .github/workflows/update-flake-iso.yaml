@@ -28,6 +28,7 @@ jobs:
           git checkout $(git rev-parse master)
           cd iso
           nix flake update
+          nix eval --no-update-lock-file --json .#hydraJobs.iso --apply 'builtins.mapAttrs (_: image: image.drvPath)'
           git commit -m "Update flake.lock" -i flake.lock
           HEAD=$(git rev-parse HEAD)
           git checkout -B autoupdate-iso
