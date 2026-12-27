@@ -32,6 +32,8 @@
     ../programs/waydroid.nix
   ];
 
+  isoImage.squashfsCompression = "zstd";
+
   environment.systemPackages = [ pkgs.btop ];
 
   home-manager.users.nixos = {
@@ -48,6 +50,4 @@
       inputs.tether.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
   };
-
-  isoImage.squashfsCompression = "zstd";
 }
