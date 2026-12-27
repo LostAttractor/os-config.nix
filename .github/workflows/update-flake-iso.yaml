@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: cachix/install-nix-action@v27
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
       - name: Config
         run: |
           git config user.name github-actions
@@ -28,7 +28,7 @@ jobs:
           git checkout $(git rev-parse master)
           cd iso
           nix flake update
-          nix eval --no-update-lock-file --json .#hydraJobs.iso --apply 'builtins.mapAttrs (_: image: image.drvPath)'
+          nix eval --extra-experimental-features pipe-operators --no-update-lock-file --json .#hydraJobs.iso --apply 'builtins.mapAttrs (_: image: image.drvPath)'
           git commit -m "Update flake.lock" -i flake.lock
           HEAD=$(git rev-parse HEAD)
           git checkout -B autoupdate-iso
