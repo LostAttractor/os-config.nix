@@ -450,17 +450,13 @@
       }
     },
     "nixos-xivlauncher-rb": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
+      "flake": false,
       "locked": {
-        "lastModified": 1745492941,
-        "narHash": "sha256-NeUlC1jFi2V10sA5Vz3e83hpcFOw1ysaejroeINYuH4=",
+        "lastModified": 1798152924,
+        "narHash": "sha256-VnNMy43yUsdgDZmqPDQH3iL0aECyYvqsI+jXvY3neKc=",
         "owner": "drakon64",
         "repo": "nixos-xivlauncher-rb",
-        "rev": "a4f5639d8ee17cfd27d09b606cfa37a8f4e31422",
+        "rev": "2b96db7af132470357cecb6aaf450d47574f1c61",
         "type": "github"
       },
       "original": {

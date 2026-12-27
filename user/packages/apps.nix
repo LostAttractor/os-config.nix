@@ -93,7 +93,7 @@
       protonplus
       osu-lazer-bin
       lunar-client
-      (inputs.nixos-xivlauncher-rb.packages.${stdenv.hostPlatform.system}.default.override { useGameMode = true; })
+      (callPackage "${inputs.nixos-xivlauncher-rb}/xivlauncher-rb" { useGameMode = true; })
       lutris
       bottles
     ] ++ (with (import inputs.nixpkgs-stable {

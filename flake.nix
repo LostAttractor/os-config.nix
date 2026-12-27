@@ -34,7 +34,7 @@
     spicetify-nix.inputs.nixpkgs.follows = "nixpkgs";
     # xivlauncher-rb
     nixos-xivlauncher-rb.url = "github:drakon64/nixos-xivlauncher-rb";
-    nixos-xivlauncher-rb.inputs.nixpkgs.follows = "nixpkgs";
+    nixos-xivlauncher-rb.flake = false;
     # vscode-extensions
     nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
     nix-vscode-extensions.inputs.nixpkgs.follows = "nixpkgs";
